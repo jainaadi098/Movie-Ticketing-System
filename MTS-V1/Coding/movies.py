@@ -1,7 +1,7 @@
 
 movies_db={}
 
-with open("Coding/movies.txt","r") as f:
+with open("MTS-V1/Coding/movies.txt","r") as f:
     for line in f:
         data=line.strip().split(',')
         name=data[0]
@@ -31,7 +31,7 @@ def update_seats(requested_movie,requested_seats):
 
 def update_database(movies_db):
     try:
-        with open("Coding/movies.txt","w") as f:
+        with open("MTS-V1/Coding/movies.txt","w") as f:
             for movie in movies_db:
                 f.write(f"{movie},{str(movies_db[movie]['price'])},{str(movies_db[movie]['seats'])}\n")
         return "Done"

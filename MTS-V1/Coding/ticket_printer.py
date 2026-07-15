@@ -3,7 +3,7 @@
 
 def generate_ticket(customer_name,movie_name,requested_seats,total_cost):
     
-    filename=f"Coding/Tickets/{customer_name}.txt"
+    filename=f"MTS-V1/Coding/Tickets/{customer_name}.txt"
     ticket=f"""=======================================
                 TERMINALBOX CINEMA         
     =======================================
