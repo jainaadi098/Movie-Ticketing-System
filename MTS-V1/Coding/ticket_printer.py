@@ -1,6 +1,3 @@
-
-
-
 def generate_ticket(customer_name,movie_name,requested_seats,total_cost):
     
     filename=f"MTS-V1/Coding/Tickets/{customer_name}.txt"
@@ -29,4 +26,3 @@ def show_ticket(filename):
             print(f.read())
     except Exception as e:
         return f"Error: {e}"
-    

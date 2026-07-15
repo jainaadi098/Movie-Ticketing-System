@@ -1,4 +1,3 @@
-
 movies_db={}
 
 with open("MTS-V1/Coding/movies.txt","r") as f:

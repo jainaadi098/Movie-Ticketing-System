@@ -1,17 +1,7 @@
 from movies import *
 from ticket_printer import *
 
-
-
-movie_dict={}
-movie_list=[]
-def movie_list_c():
-    for movie in movies_db:
-        movie_list.append(movie)
-
-
-
-
+movie_list=list(movies_db.keys())
 
 def display_movies():
     for i in movie_list:
@@ -22,16 +12,14 @@ def book_movie(requested_movie,requested_seats,customer_name):
     update_seats(requested_movie=requested_movie,requested_seats=requested_seats)
     update_database(movies_db)
     generate_ticket(customer_name=customer_name,movie_name=requested_movie,requested_seats=requested_seats,total_cost=calculate_price(requested_movie,requested_seats))
-    show_ticket(filename=f"Coding/Tickets/{customer_name}.txt")
-    
-
+    show_ticket(filename=f"MTS-V1/Coding/Tickets/{customer_name}.txt")
 
 def movie_input():
     while True:
         display_movies()
         try:
             choice=int(input("Enter your choice: "))
-        except:
+        except ValueError:
             print("Invalid Input")
             continue
         if choice in [i for i in range(1,len(movie_list)+1)]:
@@ -44,13 +32,12 @@ def movie_input():
                 print("Invalid Input")
         else:
             print("Invalid Input")
-            
-  
+
 def seats_input(requested_movie):
     while True:
         try:
             requested_seats=int(input("Enter the number of seats: "))
-        except:
+        except ValueError:
             print("Invalid Input")
             continue
         seats_av=check_seats(requested_movie,requested_seats)
@@ -59,16 +46,12 @@ def seats_input(requested_movie):
             break
         else:
             print("Not Available")
-        
-        
-
 
 def main():
     print("CLI : MOVIE TICKET BOOKING SYSTEM\n")
     global customer_name
     customer_name=str(input("Enter your name: "))
     movie_input()
-                
+          
 if __name__=="__main__":
-    movie_list_c()
     main()
